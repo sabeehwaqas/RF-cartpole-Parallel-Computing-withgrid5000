@@ -2,7 +2,6 @@
 
 Course: Parallel Programming for the AI Era 2025-2026
 Author: Muhammad Sabeeh Waqas
-Who did what: <fill in: "I did everything individually" or list each person's contribution>
 
 ## 1. Goal
 
