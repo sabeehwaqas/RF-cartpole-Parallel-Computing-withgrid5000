@@ -1,0 +1,25 @@
+nohup: ignoring input
+2026-12-10 21:10:57,961	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: 172.16.20.22:6379...
+2026-12-10 21:10:58,003	INFO worker.py:2025 -- Connected to Ray cluster.
+2026-12-10 21:10:58,021	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-10 21:10:58,141 E 2594869 2594869] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '2eee532dcd24e5a88925d1cc03000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=2594979)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-10 21:11:07,211	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-10 21:11:08,973	INFO trainable.py:154 -- Trainable.setup took 10.937 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-10 21:11:08,973	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=2629046, ip=172.16.20.25)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 63x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+iter 0 return=20.91269841269841 elapsed=4.3s
+iter 1 return=31.295081967213115 elapsed=7.7s
+iter 2 return=50.51 elapsed=10.7s
+iter 3 return=79.33870967741936 elapsed=14.0s
+iter 4 return=94.48 elapsed=17.4s
+iter 5 return=156.38888888888889 elapsed=20.8s
+iter 6 return=185.94117647058823 elapsed=24.2s
+iter 7 return=210.57142857142858 elapsed=27.5s
+iter 8 return=281.7142857142857 elapsed=30.9s
+iter 9 return=249.92307692307693 elapsed=34.3s
+iter 10 return=336.0 elapsed=37.6s
+iter 11 return=346.75 elapsed=41.0s
+iter 12 return=448.1333333333333 elapsed=44.4s
+iter 13 return=487.875 elapsed=47.7s
+cluster_64runners: target reached in 47.7s after 14 iterations

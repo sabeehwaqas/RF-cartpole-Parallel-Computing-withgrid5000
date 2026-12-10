@@ -1,0 +1,10 @@
+iter 0 return=21.348214285714285 elapsed=3.6s
+iter 1 return=35.31904761904762 elapsed=7.7s
+iter 2 return=77.73854166666666 elapsed=11.4s
+iter 3 return=105.9375 elapsed=15.0s
+iter 4 return=178.7222222222222 elapsed=19.0s
+iter 5 return=318.1666666666667 elapsed=23.0s
+iter 6 return=460.5 elapsed=26.5s
+iter 7 return=443.125 elapsed=30.1s
+iter 8 return=500.0 elapsed=33.8s
+local_16runners: target reached in 33.8s after 9 iterations

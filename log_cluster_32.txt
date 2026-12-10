@@ -1,0 +1,11 @@
+iter 0 return=25.078125 elapsed=3.7s
+iter 1 return=42.6875 elapsed=7.2s
+iter 2 return=79.10714285714286 elapsed=10.4s
+iter 3 return=126.04166666666667 elapsed=13.6s
+iter 4 return=162.3 elapsed=16.8s
+iter 5 return=180.25 elapsed=20.3s
+iter 6 return=191.75 elapsed=23.8s
+iter 7 return=244.5 elapsed=27.3s
+iter 8 return=333.0 elapsed=30.7s
+iter 9 return=483.77777777777777 elapsed=34.4s
+cluster_32runners: target reached in 34.4s after 10 iterations

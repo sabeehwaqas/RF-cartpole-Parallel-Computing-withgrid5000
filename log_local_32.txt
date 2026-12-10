@@ -1,0 +1,13 @@
+iter 0 return=23.213541666666664 elapsed=3.8s
+iter 1 return=32.119791666666664 elapsed=7.4s
+iter 2 return=62.859195402298845 elapsed=10.8s
+iter 3 return=118.11904761904762 elapsed=14.2s
+iter 4 return=177.72727272727272 elapsed=17.7s
+iter 5 return=193.875 elapsed=21.1s
+iter 6 return=264.2631578947368 elapsed=24.4s
+iter 7 return=241.66666666666666 elapsed=27.9s
+iter 8 return=265.53333333333336 elapsed=31.9s
+iter 9 return=345.1 elapsed=35.8s
+iter 10 return=365.1666666666667 elapsed=39.1s
+iter 11 return=500.0 elapsed=42.5s
+local_32runners: target reached in 42.5s after 12 iterations
