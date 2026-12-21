@@ -40,8 +40,8 @@ The two node runs use a ray cluster with one head node and one worker node (2 x 
 | cluster |     2 |      32 |         10 |          34.4 |       3.44 |            1162 |
 | cluster |     2 |      64 |         14 |          47.7 |       3.41 |            1173 |
 
-![Learning curves](learning_curves.png)
-![Seconds per iteration](time_per_iter.png)
+![Learning curves](/plots/learning_curves.png)
+![Seconds per iteration](/plots/time_per_iter.png)
 
 **Observations**
 
@@ -59,7 +59,7 @@ Since one run per setting is not much, So repeated with seeds 1, 2 and 3. The ta
 | local   |     1 |      32 | 3.48 ± 0.09 |         0.49 |        3.06 | 12.7 ± 2.5        | 44.2 ± 8.9      |
 | cluster |     2 |      32 | 3.48 ± 0.05 |         0.50 |        3.09 | 14.0 ± 4.0        | 48.8 ± 13.2     |
 
-![Seconds per iteration, 3 seeds](seeds_s_per_iter.png)
+![Seconds per iteration, 3 seeds](/plots/seeds_s_per_iter.png)
 
 - Using 32 runners instead of 8 saves 9% per iteration. Sampling drops from 0.71s to 0.49s, but the learner stays around 3.1s. This shows that the single learner is the bottleneck.
 - With 32 runners, local and cluster give the same time (3.48s), so the small gain in section 3 was noise.
@@ -79,7 +79,7 @@ Because the learner was the slow part, its work was split across multiple learne
 
 Speedups are compared to 1 learner.
 
-![Learner scaling](learners_scaling.png)
+![Learner scaling](/plots/learners_scaling.png)
 
 - **Splitting the learner works:** On one node, 4 learners make the learner step much faster. Gradient averaging and the overhead of each learner keep it below 4x.
 - **The second node is useful here:** With 8 learners on two nodes, an iteration is 2 times faster than with 1 learner, and 21% faster than the best single node setting (5.06s vs 6.39s).
@@ -116,8 +116,9 @@ python analyze_extra.py
 
 Disclamer: following help was taken from claude sonnet 5.5:
 
-1. The issued fixed in the code (mostly code written without AI use)
-2. The issued faced while executing e.g. waiting for reservation script, help was taken from AI.
-3. Report was rechecked with AI, if analysis made sense.
+1. The issued fixed in the code (mostly code written without AI use i.e `ppo_cartpole.py` and `ppo_exp.py`)
+2. `analyze.py` and `analyze_extra.py` used AI to generate the analyze code.
+3. The issued faced while executing e.g. waiting for reservation script, help was taken from AI.
+4. Report was rechecked with AI, if analysis made sense.
 
 The report, most of the code, the design choices and executing the experiment was solely done by myself (with the help of google search and course material.)

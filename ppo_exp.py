@@ -44,6 +44,7 @@ with open(f"results_extra/{tag}.csv", "w", newline="") as f:
         res = algo.train()
         dt = time.time() - t0
         timers = res.get("timers", {})
+        
         if i == 0:
             print("TIMER KEYS:", list(timers.keys()))
         samp = timers.get("env_runner_sampling_timer")
