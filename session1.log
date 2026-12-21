@@ -1,0 +1,274 @@
+nohup: ignoring input
+2026-12-21 11:54:46,911	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 11:54:47,959	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 11:54:48,106 E 20820 20820] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: 'ef04909788abbcd3955e57bc01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=21252)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:54:51,978	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:54:53,639	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=21255)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+seeds_local_8r_0l_s1 iter 0 total=4.0s sampling=0.701432708000084 learner=3.3188430790000893 return=26.105769230769234
+seeds_local_8r_0l_s1 iter 1 total=4.0s sampling=0.7041073109900845 learner=3.315755912430086 return=39.21169871794872
+seeds_local_8r_0l_s1 iter 2 total=3.9s sampling=0.706290925070187 learner=3.3125447765757836 return=65.70431547619047
+seeds_local_8r_0l_s1 iter 3 total=3.7s sampling=0.7061994066594841 learner=3.309017575440024 return=195.88541666666669
+seeds_local_8r_0l_s1 iter 4 total=3.6s sampling=0.7065186584628906 learner=3.3040025109756233 return=244.79166666666666
+seeds_local_8r_0l_s1 iter 5 total=3.5s sampling=0.7066500606282644 learner=3.298103442245866 return=352.375
+seeds_local_8r_0l_s1 iter 6 total=3.8s sampling=0.7068352320019841 learner=3.2955326787934083 return=244.8125
+seeds_local_8r_0l_s1 iter 7 total=4.0s sampling=0.7070557694419665 learner=3.2946527881654775 return=490.75
+seeds_local_8r_0l_s1: done
+2026-12-21 11:55:34,674	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 11:55:35,737	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 11:55:35,902 E 94831 94831] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '1d5aa5bb4301621692dd716301000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=95256)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:55:42,286	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:55:43,838	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=95284)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 31x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+seeds_local_32r_0l_s1 iter 0 total=3.8s sampling=0.4921529139996892 learner=3.1866039400001682 return=24.783854166666668
+seeds_local_32r_0l_s1 iter 1 total=3.2s sampling=0.49036659274969224 learner=3.182899990270166 return=40.549479166666664
+seeds_local_32r_0l_s1 iter 2 total=3.1s sampling=0.4886373424321966 learner=3.1787905506574616 return=77.71491228070177
+seeds_local_32r_0l_s1 iter 3 total=3.1s sampling=0.4869377071478771 learner=3.1744096983808907 return=158.13636363636363
+seeds_local_32r_0l_s1 iter 4 total=3.5s sampling=0.48533891955639663 learner=3.1735044587670815 return=183.47619047619048
+seeds_local_32r_0l_s1 iter 5 total=3.5s sampling=0.48372665417083566 learner=3.1731289882494083 return=208.0
+seeds_local_32r_0l_s1 iter 6 total=3.5s sampling=0.48209035082912904 learner=3.172425234946914 return=288.8888888888889
+seeds_local_32r_0l_s1 iter 7 total=3.4s sampling=0.4804486502908378 learner=3.171589773837445 return=410.57142857142856
+seeds_local_32r_0l_s1 iter 8 total=3.6s sampling=0.4807214889679295 learner=3.1707069882290693 return=440.5
+seeds_local_32r_0l_s1 iter 9 total=3.8s sampling=0.4815498585282515 learner=3.171158645676776 return=500.0
+seeds_local_32r_0l_s1: done
+2026-12-21 11:56:28,714	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 11:56:29,767	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 11:56:29,918 E 187047 187047] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '3c5df51c1664d838702bf17801000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=187487)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:56:33,887	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:56:35,435	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=187500)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+seeds_local_8r_0l_s2 iter 0 total=3.8s sampling=0.7083225219998894 learner=3.066116826000325 return=24.471153846153847
+seeds_local_8r_0l_s2 iter 1 total=4.1s sampling=0.711176347649889 learner=3.0661968405303197 return=41.56099456099456
+seeds_local_8r_0l_s2 iter 2 total=4.0s sampling=0.7132554535633897 learner=3.065924262725015 return=68.44667658730158
+seeds_local_8r_0l_s2 iter 3 total=3.8s sampling=0.7134462684277568 learner=3.065557424097762 return=152.71875
+seeds_local_8r_0l_s2 iter 4 total=3.8s sampling=0.7133545120834777 learner=3.065707784766788 return=203.8125
+seeds_local_8r_0l_s2 iter 5 total=3.8s sampling=0.7134035486026425 learner=3.0656595603091192 return=293.1875
+seeds_local_8r_0l_s2 iter 6 total=3.8s sampling=0.7133533131266163 learner=3.065441170856025 return=455.625
+seeds_local_8r_0l_s2 iter 7 total=3.8s sampling=0.71335729409535 learner=3.065414553927463 return=450.625
+seeds_local_8r_0l_s2 iter 8 total=3.8s sampling=0.7134081454943947 learner=3.0652548210981885 return=410.125
+seeds_local_8r_0l_s2 iter 9 total=3.8s sampling=0.7134075496894478 learner=3.065081456307204 return=480.1875
+seeds_local_8r_0l_s2: done
+2026-12-21 11:57:23,621	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 11:57:24,650	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 11:57:24,776 E 278688 278688] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '5fcc5151e652a76bcf3a946e01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=279126)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:57:31,077	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:57:32,597	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=279156)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 31x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+seeds_local_32r_0l_s2 iter 0 total=3.6s sampling=0.5005882460000066 learner=2.9978380510001443 return=23.786458333333336
+seeds_local_32r_0l_s2 iter 1 total=3.3s sampling=0.4987467273000084 learner=2.99705068501014 return=34.27083333333333
+seeds_local_32r_0l_s2 iter 2 total=3.3s sampling=0.49727246663700875 learner=2.995833981670037 return=56.58333333333333
+seeds_local_32r_0l_s2 iter 3 total=3.3s sampling=0.49577857695063965 learner=2.9948708305233334 return=117.71153846153847
+seeds_local_32r_0l_s2 iter 4 total=3.4s sampling=0.4943165664511362 learner=2.994496344108098 return=147.52083333333334
+seeds_local_32r_0l_s2 iter 5 total=3.2s sampling=0.49239250712662735 learner=2.993568771167015 return=168.52631578947367
+seeds_local_32r_0l_s2 iter 6 total=3.6s sampling=0.4907176245353582 learner=2.9955603822753454 return=178.86363636363637
+seeds_local_32r_0l_s2 iter 7 total=3.4s sampling=0.48919486136000273 learner=2.9958214240625907 return=189.3846153846154
+seeds_local_32r_0l_s2 iter 8 total=3.5s sampling=0.4882317772264062 learner=2.9966258582119654 return=182.11111111111111
+seeds_local_32r_0l_s2 iter 9 total=3.9s sampling=0.48924463606414387 learner=2.999552690409849 return=206.4375
+seeds_local_32r_0l_s2 iter 10 total=3.6s sampling=0.48769544004350146 learner=3.00172954931575 return=240.5
+seeds_local_32r_0l_s2 iter 11 total=3.4s sampling=0.4861374971030648 learner=3.0018259805825886 return=281.0
+seeds_local_32r_0l_s2 iter 12 total=3.6s sampling=0.4850670526020338 learner=3.003853099406763 return=363.57142857142856
+seeds_local_32r_0l_s2 iter 13 total=3.4s sampling=0.4838453464460136 learner=3.0039914545526933 return=425.1666666666667
+seeds_local_32r_0l_s2 iter 14 total=3.3s sampling=0.48202902539155007 learner=3.003974716527165 return=500.0
+seeds_local_32r_0l_s2: done
+2026-12-21 11:58:34,186	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 11:58:35,230	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 11:58:35,368 E 415495 415495] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: 'bc174b72ec0142770e5b855d01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=415941)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:58:39,465	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:58:41,053	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=415949)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+seeds_local_8r_0l_s3 iter 0 total=3.6s sampling=0.6989770440000029 learner=2.916883753000093 return=20.307692307692307
+seeds_local_8r_0l_s3 iter 1 total=4.3s sampling=0.7017793134300063 learner=2.9209150391600907 return=37.84519230769231
+seeds_local_8r_0l_s3 iter 2 total=4.0s sampling=0.7038399000257054 learner=2.9227688580284914 return=66.42291666666667
+seeds_local_8r_0l_s3 iter 3 total=3.8s sampling=0.7038354300854516 learner=2.924308275508209 return=150.28125
+seeds_local_8r_0l_s3 iter 4 total=3.8s sampling=0.7038533362445961 learner=2.9260164038231276 return=251.3125
+seeds_local_8r_0l_s3 iter 5 total=3.8s sampling=0.7039108044021536 learner=2.9274706031248945 return=301.5
+seeds_local_8r_0l_s3 iter 6 total=3.8s sampling=0.7039949643381326 learner=2.9290562589636453 return=391.5
+seeds_local_8r_0l_s3 iter 7 total=3.8s sampling=0.7042140403147523 learner=2.9304743889740097 return=383.875
+seeds_local_8r_0l_s3 iter 8 total=3.8s sampling=0.7042084311716054 learner=2.931881473184267 return=495.5
+seeds_local_8r_0l_s3: done
+2026-12-21 11:59:25,333	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 11:59:26,384	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 11:59:26,533 E 498406 498406] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '8f0830aac8cb83f0b09e48f001000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=498828)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:59:32,953	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 11:59:34,382	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=498858)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 31x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+seeds_local_32r_0l_s3 iter 0 total=3.6s sampling=0.49563196799999787 learner=2.988651362999917 return=22.958333333333332
+seeds_local_32r_0l_s3 iter 1 total=3.8s sampling=0.49405658649999623 learner=2.9930361741199203 return=39.13020833333333
+seeds_local_32r_0l_s3 iter 2 total=3.4s sampling=0.4922189502049963 learner=2.993206483498725 return=80.01234567901236
+seeds_local_32r_0l_s3 iter 3 total=3.2s sampling=0.49062627793294583 learner=2.991455150033736 return=127.97727272727273
+seeds_local_32r_0l_s3 iter 4 total=3.4s sampling=0.4895921709236164 learner=2.9914021332434015 return=172.45
+seeds_local_32r_0l_s3 iter 5 total=3.7s sampling=0.48773448613437714 learner=2.994631796500967 return=182.52380952380952
+seeds_local_32r_0l_s3 iter 6 total=3.5s sampling=0.48669758644303684 learner=2.995087357705961 return=207.46666666666667
+seeds_local_32r_0l_s3 iter 7 total=3.8s sampling=0.4856544644686051 learner=2.9988492486389027 return=303.5
+seeds_local_32r_0l_s3 iter 8 total=3.7s sampling=0.4854342258739207 learner=3.0005856808225113 return=305.6363636363636
+seeds_local_32r_0l_s3 iter 9 total=3.8s sampling=0.4870718799651821 learner=3.0020675984142837 return=380.72727272727275
+seeds_local_32r_0l_s3 iter 10 total=3.6s sampling=0.4860147642055285 learner=3.0034331745301417 return=408.0
+seeds_local_32r_0l_s3 iter 11 total=3.5s sampling=0.4843055773534721 learner=3.0045003413748366 return=388.8333333333333
+seeds_local_32r_0l_s3 iter 12 total=3.6s sampling=0.48272601273993815 learner=3.006745220331089 return=492.0
+seeds_local_32r_0l_s3: done
+2026-12-21 12:00:30,619	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:00:31,678	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:00:31,829 E 617225 617225] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '420c4e5d9f7989d4dc98e9fa01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=617655)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:00:36,674	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=617668)[0m Setting up process group for: env:// [rank=0, world_size=1]
+2026-12-21 12:00:41,914	INFO trainable.py:154 -- Trainable.setup took 10.224 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-21 12:00:41,914	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=617668)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 16x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_1l_s1 iter 0 total=10.9s sampling=3.180044796999937 learner=7.681518731999859 return=20.169642857142858
+learners_local_16r_1l_s1 iter 1 total=10.0s sampling=3.1787829133199375 learner=7.673820337719858 return=39.776785714285715
+learners_local_16r_1l_s1 iter 2 total=9.9s sampling=3.1780731360567374 learner=7.664502635642658 return=102.48214285714286
+learners_local_16r_1l_s1 iter 3 total=10.9s sampling=3.1764842170661685 learner=7.665997211416231 return=150.74107142857142
+learners_local_16r_1l_s1 iter 4 total=11.0s sampling=3.175910962435504 learner=7.667753504812068 return=226.79583333333332
+learners_local_16r_1l_s1 iter 5 total=10.6s sampling=3.173149749161151 learner=7.667766476963949 return=273.6431547619048
+learners_local_16r_1l_s1: done
+2026-12-21 12:01:55,285	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:01:56,362	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:01:56,511 E 621172 621172] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '5ac2f76f26efcb45cd338d0e01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=621595)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:02:01,259	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=621612)[0m Setting up process group for: env:// [rank=0, world_size=1]
+2026-12-21 12:02:06,340	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=621612)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 16x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_1l_s2 iter 0 total=11.1s sampling=3.253503020000153 learner=7.761768728000334 return=24.214285714285715
+learners_local_16r_1l_s2 iter 1 total=10.2s sampling=3.250719075010152 learner=7.755903299220326 return=63.776785714285715
+learners_local_16r_1l_s2 iter 2 total=10.3s sampling=3.248441763840048 learner=7.750965363758122 return=139.91964285714286
+learners_local_16r_1l_s2 iter 3 total=10.4s sampling=3.248118033971649 learner=7.744996384910539 return=272.6821428571429
+learners_local_16r_1l_s2 iter 4 total=10.3s sampling=3.2456652073519314 learner=7.739713105081433 return=264.3541666666667
+learners_local_16r_1l_s2 iter 5 total=10.1s sampling=3.2427955989584154 learner=7.73308654950062 return=332.3197916666666
+learners_local_16r_1l_s2: done
+2026-12-21 12:03:18,292	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:03:19,321	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:03:19,462 E 624318 624318] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '95baf0eaf0bb0137a88aa75a01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=624761)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:03:24,097	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=624774)[0m Setting up process group for: env:// [rank=0, world_size=1]
+[36m(_WrappedExecutable pid=624774)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 16x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+2026-12-21 12:03:29,422	INFO trainable.py:154 -- Trainable.setup took 10.090 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-21 12:03:29,423	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_1l_s3 iter 0 total=10.9s sampling=3.2614499820001583 learner=7.597140072999991 return=22.383928571428573
+learners_local_16r_1l_s3 iter 1 total=10.5s sampling=3.2595131108101576 learner=7.595340945589991 return=54.90178571428572
+learners_local_16r_1l_s3 iter 2 total=9.7s sampling=3.258725970102054 learner=7.58415573313409 return=127.37499999999999
+learners_local_16r_1l_s3 iter 3 total=9.7s sampling=3.2570557148010315 learner=7.5743003526127515 return=150.96428571428572
+learners_local_16r_1l_s3 iter 4 total=9.7s sampling=3.255230221503021 learner=7.564707807866622 return=201.65818452380952
+learners_local_16r_1l_s3 iter 5 total=9.4s sampling=3.2537936176779896 learner=7.551676435027956 return=161.125
+learners_local_16r_1l_s3: done
+2026-12-21 12:04:39,238	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:04:40,308	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:04:40,466 E 627467 627467] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: 'cb7f3c1a75a50a32ba16302401000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=627906)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:04:45,280	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=627921)[0m Setting up process group for: env:// [rank=0, world_size=2]
+[36m(SingleAgentEnvRunner pid=627913)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 15x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+2026-12-21 12:04:50,373	INFO trainable.py:154 -- Trainable.setup took 10.051 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-21 12:04:50,373	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=627918)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 2x across cluster][0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_2l_s1 iter 0 total=9.2s sampling=3.288586971999848 learner=5.8997841790001075 return=20.169642857142858
+learners_local_16r_2l_s1 iter 1 total=8.8s sampling=3.287138229769848 learner=5.896869456550108 return=30.75892857142857
+learners_local_16r_2l_s1 iter 2 total=8.6s sampling=3.2843356046621515 learner=5.893394307994604 return=97.04464285714286
+learners_local_16r_2l_s1 iter 3 total=8.6s sampling=3.2814831625455305 learner=5.889842305624657 return=181.17857142857144
+learners_local_16r_2l_s1 iter 4 total=8.4s sampling=3.276912132600071 learner=5.886046820198409 return=204.0014880952381
+learners_local_16r_2l_s1 iter 5 total=8.8s sampling=3.275563587084068 learner=5.883680265206427 return=297.1421130952381
+learners_local_16r_2l_s1: done
+2026-12-21 12:05:52,897	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:05:53,974	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:05:54,128 E 630693 630693] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '01279b3651b2da5fc29160b301000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=631123)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:05:58,882	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=631132)[0m Setting up process group for: env:// [rank=0, world_size=2]
+2026-12-21 12:06:03,828	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=631136)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 17x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_2l_s2 iter 0 total=9.4s sampling=3.4677325480001855 learner=5.924931407999793 return=24.214285714285715
+learners_local_16r_2l_s2 iter 1 total=8.3s sampling=3.4631585019401836 learner=5.918183695269795 return=52.9375
+learners_local_16r_2l_s2 iter 2 total=8.1s sampling=3.458758523520782 learner=5.909821180567096 return=135.63392857142856
+learners_local_16r_2l_s2 iter 3 total=8.1s sampling=3.453905765985573 learner=5.901214530831422 return=233.66875
+learners_local_16r_2l_s2 iter 4 total=8.2s sampling=3.450051195215717 learner=5.893299650523106 return=288.53764880952383
+learners_local_16r_2l_s2 iter 5 total=8.4s sampling=3.4481227992735612 learner=5.885813608177872 return=358.3802083333333
+learners_local_16r_2l_s2: done
+2026-12-21 12:07:04,632	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:07:05,710	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:07:05,859 E 633882 633882] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '81de9f4c2018dd9d46beece001000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=634307)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:07:10,642	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=634322)[0m Setting up process group for: env:// [rank=0, world_size=2]
+[36m(_WrappedExecutable pid=634322)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 16x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+2026-12-21 12:07:15,813	INFO trainable.py:154 -- Trainable.setup took 10.090 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-21 12:07:15,813	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=634323)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_2l_s3 iter 0 total=9.3s sampling=3.379452329999822 learner=5.911610919000395 return=22.383928571428573
+learners_local_16r_2l_s3 iter 1 total=8.4s sampling=3.376461790009821 learner=5.904864460050394 return=52.651785714285715
+learners_local_16r_2l_s3 iter 2 total=8.5s sampling=3.3721207897697223 learner=5.90057799092989 return=132.58928571428572
+learners_local_16r_2l_s3 iter 3 total=8.3s sampling=3.3693159002920248 learner=5.8932855515705915 return=227.0377976190476
+learners_local_16r_2l_s3 iter 4 total=8.4s sampling=3.3665018280991053 learner=5.886997916634884 return=307.2635416666667
+learners_local_16r_2l_s3 iter 5 total=8.6s sampling=3.365127258078115 learner=5.881415178318535 return=383.51666666666665
+learners_local_16r_2l_s3: done
+2026-12-21 12:08:17,513	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:08:18,591	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:08:18,757 E 637017 637017] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '2c8de6e63fef2d6440cfcfef01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=637454)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:08:23,402	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=637469)[0m Setting up process group for: env:// [rank=0, world_size=4]
+[36m(_WrappedExecutable pid=637473)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 16x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+2026-12-21 12:08:28,874	INFO trainable.py:154 -- Trainable.setup took 10.265 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-21 12:08:28,875	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=637471)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 3x across cluster][0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_4l_s1 iter 0 total=7.5s sampling=3.3415056869998807 learner=4.110725496999748 return=20.169642857142858
+learners_local_16r_4l_s1 iter 1 total=6.3s sampling=3.3372083196398807 learner=4.103473506279747 return=37.33035714285714
+learners_local_16r_4l_s1 iter 2 total=6.3s sampling=3.3331428572534847 learner=4.0958424523269485 return=86.9375
+learners_local_16r_4l_s1 iter 3 total=6.4s sampling=3.3307352753809476 learner=4.087879094243677 return=152.97321428571428
+learners_local_16r_4l_s1 iter 4 total=6.3s sampling=3.3271727923871355 learner=4.079956441841234 return=198.83928571428572
+learners_local_16r_4l_s1 iter 5 total=6.6s sampling=3.326104647483255 learner=4.07239163030282 return=283.24687499999993
+learners_local_16r_4l_s1: done
+2026-12-21 12:09:17,939	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:09:19,005	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:09:19,152 E 640329 640329] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '55e76222681e62332bc2787001000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=640740)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:09:23,839	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=640758)[0m Setting up process group for: env:// [rank=0, world_size=4]
+[36m(_WrappedExecutable pid=640755)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 16x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+2026-12-21 12:09:29,404	INFO trainable.py:154 -- Trainable.setup took 10.385 seconds. If your trainable is slow to initialize, consider setting reuse_actors=True to reduce actor creation overheads.
+2026-12-21 12:09:29,404	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=640759)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 3x across cluster][0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_4l_s2 iter 0 total=7.4s sampling=3.298249163000037 learner=4.049347011999998 return=24.214285714285715
+learners_local_16r_4l_s2 iter 1 total=6.7s sampling=3.2974956439800374 learner=4.042836171890003 return=46.16964285714286
+learners_local_16r_4l_s2 iter 2 total=6.4s sampling=3.2950622009602397 learner=4.0353797493911 return=108.125
+learners_local_16r_4l_s2 iter 3 total=6.3s sampling=3.2923695041206362 learner=4.027034582447198 return=192.29166666666669
+learners_local_16r_4l_s2 iter 4 total=6.1s sampling=3.288674984329423 learner=4.018589096412729 return=306.0
+learners_local_16r_4l_s2 iter 5 total=6.5s sampling=3.287380389776129 learner=4.011067512908601 return=376.3520833333333
+learners_local_16r_4l_s2: done
+2026-12-21 12:10:18,700	INFO worker.py:2025 -- Started a local Ray instance.
+2026-12-21 12:10:19,762	WARNING algorithm_config.py:5340 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html
+[2026-12-21 12:10:19,911 E 643586 643586] core_worker.cc:2478: Actor with class name: 'SingleAgentEnvRunner' and ID: '2115059547aae9c8eed9608301000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=643999)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-12-21 12:10:24,696	WARNING rl_module.py:499 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+[36m(_WrappedExecutable pid=644013)[0m Setting up process group for: env:// [rank=0, world_size=4]
+2026-12-21 12:10:29,597	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(_WrappedExecutable pid=644013)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 19x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+TIMER KEYS: ['training_iteration', 'restore_env_runners', 'training_step', 'env_runner_sampling_timer', 'learner_update_timer', 'synch_weights']
+learners_local_16r_4l_s3 iter 0 total=7.3s sampling=3.284604051000315 learner=3.9766101820005133 return=22.383928571428573
+learners_local_16r_4l_s3 iter 1 total=6.5s sampling=3.282065524480313 learner=3.971396521930501 return=42.88392857142857
+learners_local_16r_4l_s3 iter 2 total=6.3s sampling=3.278660885855508 learner=3.965020332981196 return=93.42857142857143
+learners_local_16r_4l_s3 iter 3 total=6.4s sampling=3.276387716276947 learner=3.95808658413138 return=179.9345238095238
+learners_local_16r_4l_s3 iter 4 total=6.2s sampling=3.272715326974182 learner=3.951394471430062 return=313.5979166666667
+learners_local_16r_4l_s3 iter 5 total=6.4s sampling=3.2722100103144376 learner=3.943853268945762 return=378.43437500000005
+learners_local_16r_4l_s3: done
