@@ -1,34 +1,30 @@
-# PPO on CartPole with RLlib: single-node vs multi-node
+# PPO on CartPole-v1 with RLlib: scaling on one and two Grid'5000 nodes
 
 Course: Parallel Programming for the AI Era 2025-2026
-Done By: Muhammad Sabeeh Waqas
+Author: Muhammad Sabeeh Waqas
+Who did what: <fill in: "I did everything individually" or list each person's contribution>
 
-## 1. Project goal
+## 1. Goal and setup
 
-To deploy a RL problem with RLlib (Ray) on Grid5000, and measured how training performance changes with the number of parallel environment runners, on a single node and then on multiple nodes.
+Train PPO on CartPole-v1 with RLlib (Ray) on Grid'5000 and measure how training speed changes with the number of parallel workers, on one node and on two nodes.
 
-## 2. Setup
+- **Platform:** Grid'5000, Grenoble, `dahu` nodes (2x Xeon Gold 6130, 64 hardware threads, 192 GB RAM, 10 Gb Ethernet). CPU only.
+- **Software:** Python 3.13, Ray 2.61.0 (new API stack), PyTorch 2.15.0, gymnasium 1.2.2.
+- **PPO settings:** lr 3e-4, gamma 0.99, batch 4000 steps, minibatch 128, 10 epochs, one learner. These are common starting values, not tuned, and are the same in all main runs.
+- **Stop rule (main runs):** mean episode return >= 475 (maximum is 500).
+- **Metrics:** seconds per iteration (main metric), env steps per second, iterations and time to reach 475.
 
-- **Platform:** Grid5000, Grenoble site, `dahu` cluster. CPU only, no GPU.
-- **Software:** Python 3.13, Ray 2.61.0, PyTorch 2.15.0, gymnasium 1.2.2.
-- **Environment:** CartPole (gymnasium). because its simple and we only have CPU no GPU.
-- **Algorithm:** PPO with `lr=3e-4`, `gamma=0.99`, `train_batch_size_per_learner=4000`, `minibatch_size=128`, `num_epochs=10` (used standard starting values), one learner
-- **Stop criterion:** training stops when the mean episode return reaches 475 (the maximum is 500), or after 100 iterations.
-- **Code:** `ppo_cartpole.py` (training, one CSV per run), `analyze.py` (table and plots).
+## 2. Method
 
-## 3. Method
+| Experiment          | What varies                                                  | Runs                      |
+| :------------------ | :----------------------------------------------------------- | :------------------------ |
+| Main (Section 3)    | 1 to 32 env runners on 1 node; 16, 32, 64 runners on 2 nodes | 1 run each, no fixed seed |
+| Extra A (Section 4) | 8 and 32 runners on 1 node, 32 runners on 2 nodes            | 3 seeds each              |
+| Extra B (Section 5) | 1 to 12 learners with a larger model                         | 3 seeds each              |
 
-- **Single node:** 1, 2, 4, 8, 16 and 32 env runners on one `dahu` node (a local Ray instance).
-- **Two nodes:** a Ray cluster with one head node and one worker node (2 x 64 CPUs), with 16, 32 and 64 env runners. The script connects with `ray.init(address="auto")`.
-- **Metrics:**
-  - iterations needed to reach return 475
-  - time to reach return 475 (`time_to_475_s`)
-  - average seconds per iteration (`s_per_iter`)
-  - environment steps per second (`env_steps_per_s` = 4000 x iterations / elapsed time)
-- Each configuration was run once, without fixed seed.
-- The 64 runner cluster run was restarted once after an SSH disconnection killed the first attempt; the reported result comes from the restarted run (launched with `nohup`).
+A two-node run uses a Ray cluster: one head node and one worker node (2 x 64 CPUs). The 64-runner main run was restarted once after an SSH disconnection and then launched with `nohup`. In Extra A and B the first iteration is excluded from the averages, because it includes warm-up. For the two-node runs of Extra A and B, `ray_status_session2.log` confirms that the cluster had 2 active nodes and 128 CPUs (`dahu-11` head, `dahu-14` worker).
 
-## 4. Results
+## 3. Main results
 
 | mode    | nodes | runners | iterations | time_to_475_s | s_per_iter | env_steps_per_s |
 | :------ | ----: | ------: | ---------: | ------------: | ---------: | --------------: |
@@ -42,53 +38,86 @@ To deploy a RL problem with RLlib (Ray) on Grid5000, and measured how training p
 | cluster |     2 |      32 |         10 |          34.4 |       3.44 |            1162 |
 | cluster |     2 |      64 |         14 |          47.7 |       3.41 |            1173 |
 
-Learning curves (mean return against elapsed time) for all configurations:
-
 ![Learning curves](learning_curves.png)
-
-Seconds per iteration against the number of env runners:
-
 ![Seconds per iteration](time_per_iter.png)
 
-Raw data: `results_*.csv` (one file per run), `summary.csv`, and the console logs `log_*.txt`.
+**Findings**
 
-## 5. Observations
+1. **More runners help, with diminishing returns.** From 1 to 8 runners the time per iteration falls from 7.34 s to 3.83 s (1.9x for 8x the runners). From 8 to 32 runners it only falls another 8%. Each iteration has a sampling phase, which parallelizes, and a learning phase (10 epochs over the batch) on a single learner, which does not. This is Amdahl's law.
+2. **The second node gave no clear gain.** With the same number of runners, the difference is 3 to 5% (16 runners: 3.75 s vs 3.56 s; 32 runners: 3.54 s vs 3.44 s). Section 4 shows this is within noise. The only cluster run that necessarily needs both nodes is 64 runners (3.41 s, 4% faster than 32 local runners).
+3. **Time to target is noisy.** The iterations needed to reach 475 vary between 7 and 14 with identical settings, so it does not order the configurations. Seconds per iteration is the reliable metric.
 
-**1. Sampling scales sub linearly and saturates at about 8 runners.**
-Going from 1 to 8 env runners on one node reduced the time per iteration from 7.34s to 3.83s (a 1.9 times speedup with 8x more runners) and raised the throughput from 545 to 1045 env steps. Beyond 8 runners the gain almost disappears i.e 16 runners give 3.75s per iteration and 32 runners 3.54s, only 8% better than the 8 runners. Each PPO iteration has a sampling phase, which parallelizes across runners, and a learning phase (10 epochs over a 4000 step batch) that runs on a single learner and does not get faster with more runners.
+## 4. Extra A: three seeds
 
-**2. The second node barely helps.**
-With the same number of runners, adding a node changes the time per iteration only slightly i.e. 3.75s to 3.56s with 16 runners and 3.54s to 3.44s with 32 runners, a gain of about 3 to 5%, which is within what I would expect from run-to-run noise with a single run per configuration. Using 64 runners on two nodes (3.41 s per iteration) is only 4% faster than 32 runners on one node while using twice the hardware. the reason is that Cartpole steps are very cheap, so extra CPUs have almost nothing to speed up, and with two nodes the sample batches and the updated weights must also travel over the network. The cluster adds communication cost, so scaling stops.
+Mean ± standard deviation over seeds 1, 2, 3.
 
-**3. Time to target is dominated by RL variance, not by hardware.**
-The number of iterations needed to reach a return of 475 varied between 7 and 14 with same hyperparameters. For example, 8 local runners needed 7 iterations (26.8s), whereas 16 cluster runners needed 14 (49.9s). A separate test run with 1 runner took 8 iterations (62.8 s), against 11 iterations (80.7s) in the run. This is why time to target is not monotonic in the number of runners, while seconds per iteration decreases smoothly. Seconds per iteration and env steps per second are the reliable metrics here so time to target should be read as indicative only.
+| config  | nodes | runners | s/iter      | sampling (s) | learner (s) | iterations to 475 | time to 475 (s) |
+| :------ | ----: | ------: | :---------- | -----------: | ----------: | :---------------- | :-------------- |
+| local   |     1 |       8 | 3.84 ± 0.07 |         0.71 |        3.10 | 9.0 ± 1.0         | 34.5 ± 4.0      |
+| local   |     1 |      32 | 3.48 ± 0.09 |         0.49 |        3.06 | 12.7 ± 2.5        | 44.2 ± 8.9      |
+| cluster |     2 |      32 | 3.48 ± 0.05 |         0.50 |        3.09 | 14.0 ± 4.0        | 48.8 ± 13.2     |
 
-**4. Limitations.**
+![Seconds per iteration, 3 seeds](seeds_s_per_iter.png)
 
-- One run per configuration and no fixed seeds, so differences below roughly 5 to 10% should not be considered significant.
-- CartPole is a very small problem, and the learner runs on CPU with a single learner.
-- Only two nodes of the same cluster were used, over Ethernet; the results may differ for other networks, larger environments, GPU learners (`num_learners > 0`) or other batch sizes.
+- Going from 8 to 32 runners saves 9% per iteration. Sampling shrinks from 0.71 s to 0.49 s, but the learner stays at about 3.1 s. So the single learner is the bottleneck, and the profile shows it directly.
+- Local and cluster runs with 32 runners are identical (3.48 s). The 3 to 5% "gain" in Section 3 was noise.
+- Time to target has a standard deviation of 4 to 13 s, as large as the differences between configurations.
 
-## 6. Conclusion
+## 5. Extra B: distributed learners
 
-On CartPole, PPO with RLlib benefits from parallel sampling up to about 8 env runners (iterations 1.9x faster, throughput about 2x higher), after which the serial learner update dominates. A second Grid5000 node adds only a few percent (3.54 s to 3.41 s per iteration at best), because the environment is too cheap for extra samplers to matter and inter-node communication offsets their gains. Distributed sampling pays off for expensive environments, not for CartPole. A natural next step would be repeating the experiments with several seeds and a heavier environment.
+Since the learner is the bottleneck, its work was split over several learners (data parallel: each learner processes part of the batch, then gradients are averaged between learners). To give the learners real work, the model was enlarged to two hidden layers of 1024 units, with a global batch of 24000 steps, minibatch 512, 16 env runners, 8 CPUs per learner, 6 iterations per run, 3 seeds. Up to 4 learners fit on one node next to the runners; 8 and 12 learners need the second node.
 
-## 7. How to reproduce
+| mode    | nodes | learners | s/iter       | sampling (s) | learner (s) | learner speedup | total speedup |
+| :------ | ----: | -------: | :----------- | -----------: | ----------: | --------------: | ------------: |
+| local   |     1 |        1 | 10.18 ± 0.33 |         3.23 |        7.66 |            1.00 |          1.00 |
+| local   |     1 |        2 | 8.43 ± 0.20  |         3.37 |        5.90 |            1.30 |          1.21 |
+| local   |     1 |        4 | 6.39 ± 0.01  |         3.30 |        4.02 |            1.91 |          1.59 |
+| cluster |     2 |        8 | 5.06 ± 0.04  |         3.23 |        2.45 |            3.13 |          2.01 |
+| cluster |     2 |       12 | 4.94 ± 0.12  |         3.22 |        2.27 |            3.37 |          2.06 |
+
+Speedups are relative to 1 learner.
+
+![Learner scaling](learners_scaling.png)
+
+- **Splitting the learner works, but sub-linearly.** On one node, 4 learners cut the learner time 1.9x. Gradient averaging and per-learner overhead keep the efficiency below 100%.
+- **Here the second node helps.** 8 learners on two nodes make an iteration 2.0x faster than 1 learner and 21% faster than the best single-node setting (5.06 s vs 6.39 s). With a heavy learner there is enough work to be worth distributing, unlike CartPole in Section 4.
+- **The bottleneck moves to sampling.** With the number of runners fixed, sampling stays at about 3.2 s. With 8 learners it is larger than the learner time, so 12 learners add only 2%.
+- Each learner has 8 CPUs, so more learners also means more CPUs for learning. The speedup comes from using more cores in parallel, which is what data parallelism is for.
+
+## 6. Limitations
+
+- Main table: one run per configuration. Extra A and B: only 3 seeds, so standard deviations are rough.
+- **Placement was not checked.** Ray tends to fill the head node first. With 16 or 32 runners, many or all runners may have run on the head node, so those two-node runs may differ little from single-node runs by construction. Only 64 runners (main) and 8 or 12 learners (Extra B) necessarily used both nodes.
+- Extra B has no single-node run with 8 learners (it does not fit on 64 cores with 16 runners), so the network cost of the second node cannot be separated from the benefit of more cores.
+- RLlib's sampling and learner timers are running averages and do not add up exactly to the iteration time, so `s_per_iter` is the primary metric.
+- CartPole is a very small problem, everything runs on CPU, and the two nodes are of the same type on Ethernet.
+
+## 7. Conclusion
+
+On CartPole, PPO sampling scales up to about 8 env runners (1.9x faster iterations); beyond that the single learner dominates, and a second node adds nothing measurable. Distributing the learner removes this bottleneck: with a larger model, 8 learners on two nodes make iterations 2x faster than one learner, until sampling becomes the limit. A second node pays off only when the work is large enough to fill one node, and the part of the iteration that is the bottleneck is the one that must be scaled.
+
+## 8. Files and how to reproduce
+
+- `ppo_cartpole.py`, `analyze.py`: main experiments. `results_*.csv`, `log_*.txt`, `summary.csv`, `*.png`: their output.
+- `ppo_exp.py`, `run_session1.sh`, `run_session2.sh`, `run_session2_auto.sh`, `analyze_extra.py`: Extra A and B. `results_extra/`, `summary_extra*.csv`: their output.
 
 ```bash
-# on a Grid5000 frontend (one time)
+# environment (on a Grid'5000 frontend, once)
 python3 -m venv ~/rl-env && source ~/rl-env/bin/activate
 pip install "ray[rllib]" torch gymnasium
 
-# single node (inside a reserved node: oarsub -I -l nodes=1,walltime=1:30)
-python ppo_cartpole.py <num_runners>
-
-# two nodes (oarsub -I -l nodes=2,walltime=2:00)
-ray start --head --port=6379                           # on node 1
-ray start --address=<node1-hostname>:6379              # on node 2
-python ppo_cartpole.py <num_runners> cluster           # on node 1
-ray stop                                               # on both nodes when done
-
-# analysis (on any machine with pandas, matplotlib, tabulate)
+# main experiment (on a compute node): one node, or two with a Ray cluster
+python ppo_cartpole.py <num_runners> [cluster]
 python analyze.py
+
+# extras
+python ppo_exp.py --exp seeds --mode local --runners 8 --seed 1
+python ppo_exp.py --exp learners --mode cluster --runners 16 --learners 8 \
+  --cpus-per-learner 8 --batch 24000 --minibatch 512 --big --iters 6 --target 0 --seed 1
+python analyze_extra.py
+
+# Ray cluster: `ray start --head --port=6379` on node 1,
+# `ray start --address=<head>:6379` on node 2, `ray stop` on both when done
 ```
+
+The Grenoble frontend CPU is too old for the installed NumPy, so all Python runs must be done on compute nodes.
